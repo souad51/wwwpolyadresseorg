@@ -1,77 +1,124 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
   <title>wwwpolyadresseorg</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
   <style>
-  body {
-    background-color: black;
-    color: red;
-  }
+    body {
+      background-color: black;
+      color: red;
+      margin: 0;
+      padding: 30px;
+      font-family: Georgia, serif;
+    }
+    h1 {
+      font-family: "UnifrakturCook", serif;
+      font-size: 110px;
+      text-align: center;
+      letter-spacing: 4px;
+      margin: 40px 0 70px 0;
+    }
+    p {
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    /* text alignment labels */
     .left   { text-align: left; }
     .center { text-align: center; }
     .right  { text-align: right; }
-    .small {
-  width: 200px;
-  height: 200px;
-  object-fit: cover;
-}
-.big {
-  width: 500px;
-  height: 500px;
-  object-fit: cover;
-}
-.wide {
-  width: 600px;
-  height: 300px;
-  object-fit: cover;
-}
+
+    /* picture sizes */
+    .small { width: 250px; height: 250px; object-fit: cover; }
+    .big   { width: 450px; height: 450px; object-fit: cover; }
+    .wide  { width: 700px; height: 350px; object-fit: cover; }
     img {
-  display: block; 
-}
-    .row { display: flex; gap: 20px; align-items: center; }
-.pic-right { margin-left: auto; }
-</style>
+      display: block;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* picture and text side by side */
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 70px;
+    }
+    .row p {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    /* search bar */
+    .search { text-align: center; margin-top: 60px; }
+    input {
+      padding: 12px;
+      font-size: 18px;
+      background: black;
+      color: red;
+      border: 2px solid red;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      background: red;
+      color: black;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <h1 class="center">POLYADRESSE</h1>
-  <div class="row">
-  <img src="isme.jpg" class="small">
-  <p>Patron–client networks are defined by fluid interactions. They produce crime groups that operate as smaller units within the overall network, 
-    and as such tend towards valuing significant others,
-    familiarity of social and economic environments, or tradition.... 
-    .</p>
-</div>
-  <div class="row">
-  <img src="razorbill.jpg" class="small">
-  <p>unlike what people think about the razorbill organisation
-    ,its not new in the crime industrie, its a very old organisation
-    that is the baseline of new ones ,think about it as the uniheart company
-    but for crime organisations.Their symbol is the razorbill bird th...</p>
-     <div class="right" class="small">
-</div>
-   <p>this is a fict site</p>  
-  <input id="box" type="text" placeholder="Search...">
-<button onclick="search()">Search</button>
-<div id="result"></div>
 
-<script>
-  function search() {
-    var word = document.getElementById("box").value.trim().toLowerCase();
-    var result = document.getElementById("result");
-    if (word === "oeu"||word === "organ exchange union") {
-      result.innerHTML = "<h2>Flower</h2><p>Your text about flowers.</p>";
-    } else if (word === "t3") {
-      result.innerHTML = "<h2>Plant</h2><p>Your text about plants.</p>";
-    } 
-    else if (word === "etre vivants" || word === "être vivants") {
-      result.innerHTML = "<h2>Flower</h2><p>Your text about flowers.</p>";
-       } else if (word === "cab") {
-      result.innerHTML = "<h2>Flower</h2><p>Your text about flowers.</p>";
-     }else {
-      result.innerHTML = "<img src='nothing.jpg' style='big'><p>There is nothing about this here, get out.</p>";
+  <h1>POLYADRESSE</h1>
+
+  <!-- picture on the left, text on the right -->
+  <div class="row">
+    <img src="isme.jpg" class="big">
+    <p>Patron–client networks are defined by fluid interactions. They produce crime groups that operate as smaller units within the overall network,
+      and as such tend towards valuing significant others,
+      familiarity of social and economic environments, or tradition....
+      .</p>
+  </div>
+
+  <!-- text on the left, picture on the right -->
+  <div class="row">
+    <p>unlike what people think about the razorbill organisation
+      ,its not new in the crime industrie, its a very old organisation
+      that is the baseline of new ones ,think about it as the uniheart company
+      but for crime organisations.Their symbol is the razorbill bird th...</p>
+    <img src="razorbill.jpg" class="big">
+  </div>
+
+  <p class="center">this is a fict site</p>
+
+  <div class="search">
+    <input id="box" type="text" placeholder="Search...">
+    <button onclick="search()">Search</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function search() {
+      var word = document.getElementById("box").value.trim().toLowerCase();
+      var result = document.getElementById("result");
+
+      if (word === "oeu" || word === "organ exchange union") {
+        result.innerHTML = "<h2>OEU</h2><p>Your text about OEU.</p>";
+      } else if (word === "t3") {
+        result.innerHTML = "<h2>T3</h2><p>Your text about T3.</p>";
+      } else if (word === "etre vivants" || word === "être vivants") {
+        result.innerHTML = "<h2>Être vivants</h2><p>Your text about Être vivants.</p>";
+      } else if (word === "cab") {
+        result.innerHTML = "<h2>CAB</h2><p>Your text about CAB.</p>";
+      } else {
+        result.innerHTML = "<img src='nothing.jpg' class='big'><p>There is nothing about this here, get out.</p>";
+      }
     }
-  }
-</script>
+  </script>
+
 </body>
 </html>
