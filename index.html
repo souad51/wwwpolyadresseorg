@@ -3,9 +3,32 @@
 <head>
   <meta charset="utf-8">
   <title>wwwpolyadresseorg</title>
+  <style>
+  body {
+    background-color: black;
+    color: red;
+  }
+</style>
 </head>
 <body>
   <h1>POLYADRESSE</h1>
   <p>This is my first page.</p>
+  <input id="box" type="text" placeholder="Search...">
+<button onclick="search()">Search</button>
+<div id="result"></div>
+
+<script>
+  function search() {
+    var word = document.getElementById("box").value.trim().toLowerCase();
+    var result = document.getElementById("result");
+    if (word === "flower") {
+      result.innerHTML = "<h2>Flower</h2><p>Your text about flowers.</p>";
+    } else if (word === "plant") {
+      result.innerHTML = "<h2>Plant</h2><p>Your text about plants.</p>";
+    } else {
+      result.innerHTML = "<p>There is nothing about this here, sorry.</p>";
+    }
+  }
+</script>
 </body>
 </html>
