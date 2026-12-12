@@ -8,11 +8,49 @@
     background-color: black;
     color: red;
   }
+    .left   { text-align: left; }
+    .center { text-align: center; }
+    .right  { text-align: right; }
+    .small {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+}
+.big {
+  width: 500px;
+  height: 500px;
+  object-fit: cover;
+}
+.wide {
+  width: 600px;
+  height: 300px;
+  object-fit: cover;
+}
+    img {
+  display: block; 
+}
+    .row { display: flex; gap: 20px; align-items: center; }
+.pic-right { margin-left: auto; }
 </style>
 </head>
 <body>
-  <h1>POLYADRESSE</h1>
-  <p>This is my first page.</p>
+  <h1 class="center">POLYADRESSE</h1>
+  <div class="row">
+  <img src="isme.jpg" class="small">
+  <p>Patron–client networks are defined by fluid interactions. They produce crime groups that operate as smaller units within the overall network, 
+    and as such tend towards valuing significant others,
+    familiarity of social and economic environments, or tradition.... 
+    .</p>
+</div>
+  <div class="row">
+  <img src="razorbill.jpg">
+  <p>unlike what people think about the razorbill organisation
+    ,its not new in the crime industrie, its a very old organisation
+    that is the baseline of new ones ,think about it as the uniheart company
+    but for crime organisations.Their symbol is the razorbill bird th...</p>
+     <div class="right" class="small">
+</div>
+   <p>this is a fict site</p>  
   <input id="box" type="text" placeholder="Search...">
 <button onclick="search()">Search</button>
 <div id="result"></div>
@@ -21,12 +59,17 @@
   function search() {
     var word = document.getElementById("box").value.trim().toLowerCase();
     var result = document.getElementById("result");
-    if (word === "flower") {
+    if (word === "oeu"||word === "organ exchange union") {
       result.innerHTML = "<h2>Flower</h2><p>Your text about flowers.</p>";
-    } else if (word === "plant") {
+    } else if (word === "t3") {
       result.innerHTML = "<h2>Plant</h2><p>Your text about plants.</p>";
-    } else {
-      result.innerHTML = "<p>There is nothing about this here, sorry.</p>";
+    } 
+    else if (word === "etre vivants" || word === "être vivants") {
+      result.innerHTML = "<h2>Flower</h2><p>Your text about flowers.</p>";
+       } else if (word === "cab") {
+      result.innerHTML = "<h2>Flower</h2><p>Your text about flowers.</p>";
+     }else {
+      result.innerHTML = "<img src='nothing.jpg' style='big'><p>There is nothing about this here, get out.</p>";
     }
   }
 </script>
