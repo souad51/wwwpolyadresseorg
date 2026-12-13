@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Person page</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: black;
+      color: red;
+      margin: 0;
+      padding: 30px;
+      font-family: Georgia, serif;
+    }
+    h1 {
+      font-family: "UnifrakturCook", serif;
+      font-size: 110px;
+      text-align: center;
+      letter-spacing: 4px;
+      margin: 30px 0 60px 0;
+    }
+    p {
+      font-size: 20px;
+      line-height: 1.7;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    /* picture and writing side by side */
+    .row {
+      display: flex;
+      flex-wrap: wrap;           /* stacks on a phone */
+      gap: 40px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto 70px auto;  /* centers the whole row on the page */
+    }
+    .row p {
+      flex: 1;
+      min-width: 250px;
+      margin: 0;
+    }
+    .row.reverse { flex-direction: row-reverse; }   /* optional: picture on the right */
+
+    /* the person at the top gets a bigger picture */
+    .profile img { width: 380px; height: 480px; }
+
+    /* the three rows below */
+    .story img { width: 320px; height: 320px; }
+
+    h2 {
+      font-family: "UnifrakturCook", serif;
+      font-size: 36px;
+      margin: 0 0 10px 0;
+    }
+    a { color: red; }
+    .back { text-align: center; }
+  </style>
+</head>
+<body>
+
+  <h1>TITLE</h1>
+
+  <!-- the person -->
+  <div class="row profile">
+    <img src="person.jpg">
+    <div>
+      <h2>Name of the person</h2>
+      <p>Write the paragraph about this person here.</p>
+    </div>
+  </div>
+
+  <!-- three rows: picture, writing -->
+  <div class="row story">
+    <img src="pic1.jpg">
+    <p>Writing for the first picture.</p>
+  </div>
+
+  <div class="row story">
+    <img src="pic2.jpg">
+    <p>Writing for the second picture.</p>
+  </div>
+
+  <div class="row story">
+    <img src="pic3.jpg">
+    <p>Writing for the third picture.</p>
+  </div>
+
+  <p class="back"><a href="index.html">Back to search</a></p>
+
+</body>
+</html>
