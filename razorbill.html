@@ -44,21 +44,19 @@
 </head>
 <body>
 
-  <h1>TITLE</h1>
+  <h1>not currently available </h1>
 
   <div class="pics">
-    <img src="pic1.jpg">
-    <img src="pic2.jpg">
-    <img src="pic3.jpg">
+    <img src="ayuwokii.jpeg">
+    <img src="face.jpeg">
+    <img src="nps.jpeg">
   </div>
 
-  <!-- no "controls", so nothing is shown on the page -->
-  <audio id="sound" src="sound.mp3" autoplay loop></audio>
+  <audio id="sound" src="Hallucination.mp3" autoplay loop></audio>
 
   <script>
     var sound = document.getElementById("sound");
 
-    // try to play the moment the page opens
     var attempt = sound.play();
     if (attempt !== undefined) {
       attempt.catch(function () {
