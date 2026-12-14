@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Three pictures</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 30px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: black;
+      color: red;
+      text-align: center;
+    }
+    h1 {
+      font-family: "UnifrakturCook", serif;
+      font-size: 100px;
+      margin: 0 0 40px 0;
+    }
+    .pics {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      width: 100%;
+      max-width: 1100px;
+    }
+    .pics img {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 340px;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>TITLE</h1>
+
+  <div class="pics">
+    <img src="pic1.jpg">
+    <img src="pic2.jpg">
+    <img src="pic3.jpg">
+  </div>
+
+  <!-- no "controls", so nothing is shown on the page -->
+  <audio id="sound" src="sound.mp3" autoplay loop></audio>
+
+  <script>
+    var sound = document.getElementById("sound");
+
+    // try to play the moment the page opens
+    var attempt = sound.play();
+    if (attempt !== undefined) {
+      attempt.catch(function () {
+        // the browser said no: start at the visitor's first click, tap or key press
+        ["click", "touchstart", "keydown"].forEach(function (name) {
+          document.addEventListener(name, function () { sound.play(); }, { once: true });
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>
