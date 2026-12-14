@@ -1,9 +1,12 @@
+
+
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
   <title>wwwpolyadresseorg</title>
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
   <style>
     body {
       background-color: black;
@@ -12,6 +15,7 @@
       padding: 30px;
       font-family: Georgia, serif;
     }
+
     h1 {
       font-family: "UnifrakturCook", serif;
       font-size: 110px;
@@ -19,16 +23,34 @@
       letter-spacing: 4px;
       margin: 40px 0 70px 0;
     }
+
     p {
       font-size: 20px;
       line-height: 1.6;
     }
-    .left   { text-align: left; }
+
+    .left { text-align: left; }
     .center { text-align: center; }
-    .right  { text-align: right; }
-    .small { width: 250px; height: 250px; object-fit: cover; }
-    .big   { width: 450px; height: 450px; object-fit: cover; }
-    .wide  { width: 700px; height: 350px; object-fit: cover; }
+    .right { text-align: right; }
+
+    .small {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .big {
+      width: 450px;
+      height: 450px;
+      object-fit: cover;
+    }
+
+    .wide {
+      width: 700px;
+      height: 350px;
+      object-fit: cover;
+    }
+
     img {
       display: block;
       max-width: 100%;
@@ -42,12 +64,29 @@
       align-items: center;
       margin-bottom: 70px;
     }
+
     .row p {
       flex: 1;
       min-width: 250px;
     }
 
-    .search { text-align: center; margin-top: 60px; }
+    /* Makes the entire article section clickable */
+    .article-link {
+      color: red;
+      text-decoration: none;
+      display: block;
+      cursor: pointer;
+    }
+
+    .article-link:hover {
+      opacity: 0.75;
+    }
+
+    .search {
+      text-align: center;
+      margin-top: 60px;
+    }
+
     input {
       padding: 12px;
       font-size: 18px;
@@ -55,6 +94,7 @@
       color: red;
       border: 2px solid red;
     }
+
     button {
       padding: 12px 20px;
       font-size: 18px;
@@ -65,29 +105,37 @@
     }
   </style>
 </head>
+
 <body>
 
   <h1>POLYADRESSE</h1>
 
-  <!-- picture on the left, text on the right -->
-  <div class="row">
-    <img src="reporter.jpeg" class="big">
-    <p>Patron–client networks are defined by fluid interactions. They produce crime groups that operate as smaller units within the overall network,
-      and as such tend towards valuing significant others,
-      familiarity of social and economic environments, or tradition....
-      .</p>
-  </div>
+  <a href="artical.html" class="article-link">
+    <div class="row">
+      <img src="reporter.jpeg" class="big">
 
-  <!-- text on the left, picture on the right -->
-  <div class="row">
-    <p>unlike what people think about the razorbill organisation
-      ,its not new in the crime industrie, its a very old organisation
-      that is the baseline of new ones ,think about it as the uniheart company
-      but for crime organisations.Their symbol is the razorbill bird th...</p>
-    <img src="razorbill.jpg" class="big">
-  </div>
+      <p>
+        Patron–client networks are defined by fluid interactions.
+        They produce crime groups that operate as smaller units within the overall network,
+        and as such tend towards valuing significant others,
+        familiarity of social and economic environments, or tradition....
+      </p>
+    </div>
+  </a>
+  <a href="razorbill.html" class="article-link">
+    <div class="row">
+      <p>
+        unlike what people think about the razorbill organisation,
+        its not new in the crime industrie, its a very old organisation
+        that is the baseline of new ones, think about it as the uniheart company
+        but for crime organisations. Their symbol is the razorbill bird th...
+      </p>
 
-  <p class="center">this is a fict site</p>
+      <img src="razorbill.jpg" class="big">
+    </div>
+  </a>
+
+  <p class="center">this is a fictional site</p>
 
   <div class="search">
     <input id="box" type="text" placeholder="Search...">
@@ -101,15 +149,25 @@
       var result = document.getElementById("result");
 
       if (word === "oeu" || word === "organ exchange union") {
-        result.innerHTML = "<h2>OEU</h2><p>Your text about OEU.</p>";
+          window.location.href = "oeu.html"
+
       } else if (word === "t3") {
-        result.innerHTML = "<h2>T3</h2><p>Your text about T3.</p>";
+          window.location.href = "t3.html"
+
       } else if (word === "etre vivants" || word === "être vivants") {
-        result.innerHTML = "<h2>Être vivants</h2><p>Your text about Être vivants.</p>";
+          window.location.href = "etrevivants.html"
+
       } else if (word === "cab") {
-        result.innerHTML = "<h2>CAB</h2><p>Your text about CAB.</p>";
+          window.location.href = "cab.html"
+        
+       } else if (word === "house keeping") {
+          window.location.href = "hk.html"
+        
+       } else if (word === "ms university") {
+          window.location.href = "msuni.html"
+        
       } else {
-     window.location.href = "oeu.html";
+        window.location.href = "nothing.html";
       }
     }
   </script>
